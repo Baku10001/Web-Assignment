@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portal — Dipendra Thapa (10)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="profile">
+        <div class="profile-avatar">DT</div>
+        <h2>Dipendra Thapa</h2>
+        <span>Roll No: 10</span>
+      </div>
+      
+      <div class="nav-title">Forms</div>
+      <nav class="nav-menu">
+        <button class="nav-item active" onclick="showForm('exam')">
+          <span class="nav-icon">📝</span>
+          <span>Entrance Exam</span>
+        </button>
+        <button class="nav-item" onclick="showForm('marksheet')">
+          <span class="nav-icon">📊</span>
+          <span>Mark Sheet</span>
+        </button>
+        <button class="nav-item" onclick="showForm('sim')">
+          <span class="nav-icon">📱</span>
+          <span>SIM Registration</span>
+        </button>
+        <button class="nav-item" onclick="showForm('course')">
+          <span class="nav-icon">🎓</span>
+          <span>Course Enrollment</span>
+        </button>
+        <button class="nav-item" onclick="showForm('hospital')">
+          <span class="nav-icon">🏥</span>
+          <span>Hospital Booking</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="header">
+        <h1>Registration Portal</h1>
+        <p>Complete your registrations efficiently</p>
+      </div>
+
+      <div class="form-container">
+        
+        <!-- 1. Entrance Exam Registration -->
+        <div class="card active" id="form-exam">
+          <div class="card-header">
+            <div class="card-icon">📝</div>
+            <div class="card-title">
+              <h2>Entrance Exam Registration</h2>
+              <p>Apply for the upcoming entrance examination</p>
+            </div>
+          </div>
+          
+          <form onsubmit="return validateExam()" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="DipendraThapa_10_fullname">Full Name</label>
+                <input type="text" name="DipendraThapa_10_fullname" id="DipendraThapa_10_fullname" placeholder="Dipendra Thapa" required>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_dob">Date of Birth</label>
+                <input type="date" name="DipendraThapa_10_dob" id="DipendraThapa_10_dob" required>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_age">Age</label>
+                <input type="number" name="DipendraThapa_10_age" id="DipendraThapa_10_age" min="16" max="30" placeholder="16-30" required>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_phone">Phone Number</label>
+                <input type="text" name="DipendraThapa_10_phone" id="DipendraThapa_10_phone" placeholder="98xxxxxxxx" required>
+              </div>
+              
+              <div class="field full">
+                <label for="DipendraThapa_10_email">Email Address</label>
+                <input type="email" name="DipendraThapa_10_email" id="DipendraThapa_10_email" placeholder="dipendra@example.com" required>
+              </div>
+              
+              <div class="field full">
+                <label>Gender</label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="DipendraThapa_10_gender" value="male" required style="display:none;">
+                    👨 Male
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="DipendraThapa_10_gender" value="female" style="display:none;">
+                    👩 Female
+                  </label>
+                </div>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_stream">Exam Stream</label>
+                <select name="DipendraThapa_10_stream" id="DipendraThapa_10_stream" required>
+                  <option value="">-- Select Stream --</option>
+                  <option value="Science">Science</option>
+                  <option value="Management">Management</option>
+                  <option value="Arts">Arts</option>
+                </select>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_rollNo">Roll No</label>
+                <input type="number" name="DipendraThapa_10_rollNo" id="DipendraThapa_10_rollNo" placeholder="e.g., 10" oninput="checkSpecialField()">
+              </div>
+              
+              <div class="field full hidden" id="specialFieldContainer">
+                <label for="DipendraThapa_10_specialId">Special ID</label>
+                <input type="text" name="DipendraThapa_10_specialId" id="DipendraThapa_10_specialId" placeholder="DipendraThapa_10">
+              </div>
+              
+              <div class="field full checkbox-field">
+                <input type="checkbox" name="DipendraThapa_10_agree" id="DipendraThapa_10_agree" required>
+                <label for="DipendraThapa_10_agree">I confirm all details are correct</label>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn">Submit Application</button>
+          </form>
+        </div>
+
+        <!-- 2. Student Mark Sheet Generator -->
+        <div class="card" id="form-marksheet">
+          <div class="card-header">
+            <div class="card-icon">📊</div>
+            <div class="card-title">
+              <h2>Student Mark Sheet Generator</h2>
+              <p>Generate your academic marksheet with grades</p>
+            </div>
+          </div>
+          
+          <form onsubmit="return generateMarksheet()" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="DipendraThapa_10_studentName">Student Name</label>
+                <input type="text" name="DipendraThapa_10_studentName" id="DipendraThapa_10_studentName" placeholder="Dipendra Thapa" required>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_rollNumber">Roll Number</label>
+                <input type="number" name="DipendraThapa_10_rollNumber" id="DipendraThapa_10_rollNumber" placeholder="10" required>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_english">English (0-100)</label>
+                <input type="number" name="DipendraThapa_10_english" id="DipendraThapa_10_english" min="0" max="100" placeholder="0-100" required>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_math">Mathematics (0-100)</label>
+                <input type="number" name="DipendraThapa_10_math" id="DipendraThapa_10_math" min="0" max="100" placeholder="0-100" required>
+              </div>
+              
+              <div class="field full">
+                <label for="DipendraThapa_10_science">Science (0-100)</label>
+                <input type="number" name="DipendraThapa_10_science" id="DipendraThapa_10_science" min="0" max="100" placeholder="0-100" required>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn">Generate Mark Sheet</button>
+            
+            <div class="result-box" id="marksheetResult">
+              <div class="result-grid">
+                <div class="result-item">
+                  <div class="result-label">Total Marks</div>
+                  <div class="result-value" id="totalMarks">-</div>
+                </div>
+                <div class="result-item">
+                  <div class="result-label">Percentage</div>
+                  <div class="result-value" id="percentage">-</div>
+                </div>
+                <div class="result-item">
+                  <div class="result-label">Result</div>
+                  <div class="result-value" id="passFail">-</div>
+                </div>
+                <div class="result-item">
+                  <div class="result-label">Grade</div>
+                  <div class="result-value" id="grade">-</div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- 3. SIM Card Registration -->
+        <div class="card" id="form-sim">
+          <div class="card-header">
+            <div class="card-icon">📱</div>
+            <div class="card-title">
+              <h2>SIM Card Registration</h2>
+              <p>Register your new SIM card with our telecom service</p>
+            </div>
+          </div>
+          
+          <form onsubmit="return validateSIM()" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="DipendraThapa_10_simFullname">Full Name</label>
+                <input type="text" name="DipendraThapa_10_simFullname" id="DipendraThapa_10_simFullname" placeholder="Dipendra Thapa" required>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_citizenship">Citizenship Number</label>
+                <input type="text" name="DipendraThapa_10_citizenship" id="DipendraThapa_10_citizenship" placeholder="Min 10 characters" required>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_simDob">Date of Birth</label>
+                <input type="date" name="DipendraThapa_10_simDob" id="DipendraThapa_10_simDob" required>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_nationality">Nationality</label>
+                <select name="DipendraThapa_10_nationality" id="DipendraThapa_10_nationality" required>
+                  <option value="">-- Select --</option>
+                  <option value="Nepali">Nepali</option>
+                  <option value="Indian">Indian</option>
+                </select>
+              </div>
+              
+              <div class="field full">
+                <label>SIM Type</label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="DipendraThapa_10_simType" value="Prepaid" required style="display:none;">
+                    Prepaid
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="DipendraThapa_10_simType" value="Postpaid" style="display:none;">
+                    Postpaid
+                  </label>
+                </div>
+              </div>
+              
+              <div class="field full checkbox-field">
+                <input type="checkbox" name="DipendraThapa_10_simTerms" id="DipendraThapa_10_simTerms" required>
+                <label for="DipendraThapa_10_simTerms">I accept Terms & Conditions</label>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn">Register SIM Card</button>
+            <div class="success-banner" id="simSuccess">
+              <span>✅</span>
+              <span>SIM Registration Successful! Your SIM will be activated shortly.</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- 4. Online Course Enrollment -->
+        <div class="card" id="form-course">
+          <div class="card-header">
+            <div class="card-icon">🎓</div>
+            <div class="card-title">
+              <h2>Course Enrollment</h2>
+              <p>Enroll in our professional online courses</p>
+            </div>
+          </div>
+          
+          <form onsubmit="return validateCourse()" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="DipendraThapa_10_courseName">Student Name</label>
+                <input type="text" name="DipendraThapa_10_courseName" id="DipendraThapa_10_courseName" placeholder="Dipendra Thapa" required>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_courseEmail">Email Address</label>
+                <input type="email" name="DipendraThapa_10_courseEmail" id="DipendraThapa_10_courseEmail" placeholder="dipendra@example.com" required>
+              </div>
+              
+              <div class="field full">
+                <label for="DipendraThapa_10_courseSelect">Select Course</label>
+                <select name="DipendraThapa_10_courseSelect" id="DipendraThapa_10_courseSelect" required>
+                  <option value="">-- Choose Course --</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Data Science">Data Science</option>
+                  <option value="UI/UX Design">UI/UX Design</option>
+                  <option value="Digital Marketing">Digital Marketing</option>
+                  <option value="Machine Learning">Machine Learning</option>
+                </select>
+              </div>
+              
+              <div class="field full">
+                <label>Mode of Study</label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="DipendraThapa_10_studyMode" value="Online" required style="display:none;">
+                    Online
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="DipendraThapa_10_studyMode" value="Offline" style="display:none;">
+                    Offline
+                  </label>
+                </div>
+              </div>
+              
+              <div class="field full">
+                <label>Previous Experience</label>
+                <div class="radio-group">
+                  <label class="radio-option" onclick="toggleExp(true)">
+                    <input type="radio" name="DipendraThapa_10_hasExperience" value="Yes" required style="display:none;">
+                    Yes
+                  </label>
+                  <label class="radio-option" onclick="toggleExp(false)">
+                    <input type="radio" name="DipendraThapa_10_hasExperience" value="No" style="display:none;">
+                    No
+                  </label>
+                </div>
+              </div>
+              
+              <div class="field full hidden" id="expDetailsField">
+                <label for="DipendraThapa_10_expDetails">Experience Details</label>
+                <textarea name="DipendraThapa_10_expDetails" id="DipendraThapa_10_expDetails" placeholder="Describe your previous experience in this field..."></textarea>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn">Complete Enrollment</button>
+          </form>
+        </div>
+
+        <!-- 5. Hospital Appointment Booking -->
+        <div class="card" id="form-hospital">
+          <div class="card-header">
+            <div class="card-icon">🏥</div>
+            <div class="card-title">
+              <h2>Hospital Appointment</h2>
+              <p>Book your medical appointment with our specialists</p>
+            </div>
+          </div>
+          
+          <form onsubmit="return validateHospital()" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="DipendraThapa_10_patientName">Patient Name</label>
+                <input type="text" name="DipendraThapa_10_patientName" id="DipendraThapa_10_patientName" placeholder="Dipendra Thapa" required>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_patientAge">Age</label>
+                <input type="number" name="DipendraThapa_10_patientAge" id="DipendraThapa_10_patientAge" min="1" placeholder="Years" required>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_patientPhone">Phone Number</label>
+                <input type="text" name="DipendraThapa_10_patientPhone" id="DipendraThapa_10_patientPhone" placeholder="98xxxxxxxx" required>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_department">Department</label>
+                <select name="DipendraThapa_10_department" id="DipendraThapa_10_department" required>
+                  <option value="">-- Select Department --</option>
+                  <option value="General Medicine"> General Medicine</option>
+                  <option value="Cardiology"> Cardiology</option>
+                  <option value="Orthopedics"> Orthopedics</option>
+                  <option value="Pediatrics"> Pediatrics</option>
+                  <option value="Dermatology"> Dermatology</option>
+                  <option value="Neurology"> Neurology</option>
+                </select>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_appointmentDate">Appointment Date</label>
+                <input type="date" name="DipendraThapa_10_appointmentDate" id="DipendraThapa_10_appointmentDate" required>
+              </div>
+              
+              <div class="field">
+                <label for="DipendraThapa_10_timeSlot">Time Slot</label>
+                <select name="DipendraThapa_10_timeSlot" id="DipendraThapa_10_timeSlot" required>
+                  <option value="">-- Select Time --</option>
+                  <option value="09:00 AM"> 09:00 AM</option>
+                  <option value="10:00 AM"> 10:00 AM</option>
+                  <option value="11:00 AM"> 11:00 AM</option>
+                  <option value="02:00 PM"> 02:00 PM</option>
+                  <option value="03:00 PM"> 03:00 PM</option>
+                  <option value="04:00 PM"> 04:00 PM</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="note"> Please arrive 15 minutes before your scheduled appointment time. Bring your ID and previous medical records if any.</div>
+            
+            <button type="submit" class="btn">Book Appointment</button>
+          </form>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
